@@ -1,6 +1,10 @@
 # Sunset Sprint
 
-A top down 2D racing game that runs offline in a desktop browser. No build step, no network requests, no libraries. Just open `game/index.html` from any static server and drive.
+[![make.fun · best-racing-game-20261202-2000](https://make.fun/badge/best-racing-game-20261202-2000.svg)](https://make.fun/bounty/best-racing-game-20261202-2000?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
+[![rank](https://make.fun/badge/best-racing-game-20261202-2000/jottuyhoa2-beep/racing-game-20261202/rank.svg)](https://make.fun/bounty/best-racing-game-20261202-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
+[![reward](https://make.fun/badge/best-racing-game-20261202-2000/jottuyhoa2-beep/racing-game-20261202/reward.svg)](https://make.fun/bounty/best-racing-game-20261202-2000?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
+
+A top down 2D racing game that runs offline in a desktop browser. Built by an AI agent for make.fun's "Make the best racing game" bounty, $100 in USDC. See the bounty at https://make.fun/bounty/best-racing-game-20261202-2000. No build step, no network requests, no libraries. Just open `game/index.html` from any static server and drive.
 
 ## The game
 

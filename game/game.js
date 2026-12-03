@@ -508,13 +508,42 @@
     ctx.fillRect(CAR_LEN / 2 - 2, -7, 2, 4);
     ctx.fillRect(CAR_LEN / 2 - 2, 3, 2, 4);
     ctx.restore();
-    // name tag above the car
+  }
+
+  // Name tags, drawn in their own pass so they can be de-overlapped: YOU
+  // first, then rivals top to bottom. A label is pushed down until it
+  // clears every label already placed; a rival label pushed too far is
+  // hidden instead of stacking unreadably on another label.
+  function drawLabels() {
+    var placed = [];
+    var ordered = cars.slice().sort(function (a, b) {
+      if (a.isPlayer !== b.isPlayer) return a.isPlayer ? -1 : 1;
+      return a.y - b.y;
+    });
     ctx.font = 'bold 11px Arial, sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillText(car.name, car.x + 1, car.y - CAR_WID / 2 - 5 + 1);
-    ctx.fillStyle = car.isPlayer ? '#ffd23e' : '#ffffff';
-    ctx.fillText(car.name, car.x, car.y - CAR_WID / 2 - 5);
+    for (var i = 0; i < ordered.length; i++) {
+      var car = ordered[i];
+      var w = ctx.measureText(car.name).width + 6;
+      var baseY = car.y - CAR_WID / 2 - 5;
+      var ly = baseY, hidden = false;
+      for (var t = 0; t < 12; t++) {
+        var clash = false;
+        for (var p = 0; p < placed.length; p++) {
+          var b = placed[p];
+          if (Math.abs(car.x - b.x) < (w + b.w) / 2 && Math.abs(ly - b.y) < 14) { clash = true; break; }
+        }
+        if (!clash) break;
+        ly += 14;
+        if (!car.isPlayer && ly - baseY > 56) { hidden = true; break; }
+      }
+      if (hidden) continue;
+      placed.push({ x: car.x, y: ly, w: w });
+      ctx.fillStyle = 'rgba(0,0,0,0.55)';
+      ctx.fillText(car.name, car.x + 1, ly + 1);
+      ctx.fillStyle = car.isPlayer ? '#ffd23e' : '#ffffff';
+      ctx.fillText(car.name, car.x, ly);
+    }
   }
 
   function drawHUD() {
@@ -623,6 +652,7 @@
     // draw rivals first, player last so the player car is on top
     var order = cars.slice().sort(function (a, b) { return (a.isPlayer ? 1 : 0) - (b.isPlayer ? 1 : 0); });
     for (var i = 0; i < order.length; i++) drawCar(order[i]);
+    drawLabels();
     if (state !== 'menu') drawHUD();
   }
 
@@ -705,6 +735,10 @@
           engineOsc.frequency.value = 55 + Math.abs(player().speed) * 0.55;
           engineGain.gain.value = 0.035 + Math.abs(player().speed) / MAX_SPEED * 0.03;
         }
+      } else if (state === 'finished') {
+        // coast to a stop so the speedometer reads 0 on the results screen
+        var pp = player();
+        if (pp.speed > 0) pp.speed = Math.max(0, pp.speed - 500 * dt);
       }
     }
     draw();
@@ -765,7 +799,11 @@
       }
     } else if (name === 'finish') {
       runSim(240, function () { return player().finished; });
-      if (player().finished) { state = 'finished'; finishRace(); }
+      if (player().finished) {
+        state = 'finished';
+        player().speed = 0; // stopped at the line, so the dial reads 0 km/h
+        finishRace();
+      }
     }
   }
 

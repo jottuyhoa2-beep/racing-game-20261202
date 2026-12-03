@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunset Sprint - Top Down Racing</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720" aria-label="Sunset Sprint racing game"></canvas>
+  <div id="menu" class="overlay">
+    <h1>SUNSET SPRINT</h1>
+    <p class="tag">Three laps. Four cars. One sunset track.</p>
+    <button id="startBtn" type="button">START RACE</button>
+    <div class="controls">
+      <p><b>Drive:</b> Arrow keys or WASD to steer, accelerate and brake</p>
+      <p><b>Space</b> handbrake &nbsp; <b>R</b> restart &nbsp; <b>P</b> pause &nbsp; <b>M</b> mute</p>
+      <p>Stay on the asphalt. Grass is slow. Pass all 3 checkpoints, then cross the checkered line to count a lap.</p>
+    </div>
+  </div>
+  <div id="results" class="overlay hidden">
+    <h1 id="resultTitle">FINISH</h1>
+    <p id="resultLine" class="tag"></p>
+    <table id="resultTable">
+      <tr><td>Position</td><td id="resPos"></td></tr>
+      <tr><td>Total time</td><td id="resTotal"></td></tr>
+      <tr><td>Best lap</td><td id="resBest"></td></tr>
+      <tr><td>Top speed</td><td id="resTop"></td></tr>
+    </table>
+    <button id="againBtn" type="button">RACE AGAIN</button>
+  </div>
+  <div id="paused" class="overlay hidden">
+    <h1>PAUSED</h1>
+    <p class="tag">Press P to keep racing</p>
+    <button id="resumeBtn" type="button">RESUME</button>
+  </div>
+  <button id="soundBtn" type="button">Sound: On</button>
+</div>
+<script src="./game.js"></script>
+</body>
+</html>
